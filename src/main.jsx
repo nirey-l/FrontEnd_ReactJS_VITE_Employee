@@ -19,16 +19,19 @@
  *   개발 중에 문제가 될 수 있는 코드를 미리 경고해주는 React 도우미입니다.
  *   배포(build)에서는 자동으로 사라지므로 성능에 영향 없습니다.
  */
-
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';    // Tailwind CSS — ECMAScript 버전과 동일한 파일을 그대로 사용합니다.
 import App from './App.jsx';
 
+import { BrowserRouter } from 'react-router-dom';
+
 // document.getElementById('root') → index.html의 <div id="root">를 찾아서
 // 그 안에 <App /> 컴포넌트를 그립니다.
 createRoot(document.getElementById('root')).render(
     <StrictMode>
-        <App />
+        <BrowserRouter>
+            <App />
+        </BrowserRouter>
     </StrictMode>
 );
